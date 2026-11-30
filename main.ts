@@ -16,6 +16,12 @@ const text = RECIPE.trim() + "\n";
 if (text.length < 1 || text.length > 1000) {
   throw new Error(`entry must be 1-1000 characters, got ${text.length}`);
 }
+// The brief requires every ingredient and both toppings to be named: fail
+// loudly instead of submitting an incomplete recipe.
+const required = ["flour", "yeast", "sugar", "salt", "eggs", "milk", "butter", "Vanilla glaze", "Cinnamon sugar"];
+for (const word of required) {
+  if (!text.includes(word)) throw new Error(`recipe is missing required item: ${word}`);
+}
 mkdirSync("/output", { recursive: true });
 writeFileSync(out, text, "utf8");
 console.log(`wrote ${out} (${text.length} characters)`);
